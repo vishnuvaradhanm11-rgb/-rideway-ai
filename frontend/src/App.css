@@ -1,0 +1,389 @@
+/* App Container */
+.app {
+  min-height: 100vh;
+  background-color: #f1f5f9;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  background-color: #1e3a5f;
+  color: white;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.header-left p {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* Header Navigation */
+.header-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn.active {
+  background-color: white;
+  color: #1e3a5f;
+  border-color: white;
+}
+
+/* Main Content */
+.app-main {
+  flex: 1;
+}
+
+.main-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  width: 100%;
+}
+
+/* AI Search Bar */
+.ai-search-bar {
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.search-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.ai-search-bar input {
+  flex: 1;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.ai-search-bar input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.search-btn,
+.clear-search-btn {
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.search-btn {
+  background-color: #2563eb;
+  color: white;
+}
+
+.search-btn:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.search-btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.clear-search-btn {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #374151;
+}
+
+.clear-search-btn:hover {
+  background-color: #e2e8f0;
+}
+
+/* Footer */
+.app-footer {
+  background-color: #1e3a5f;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  padding: 16px;
+  font-size: 12px;
+  margin-top: 48px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .header-nav {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+  }
+
+  .main-inner {
+    padding: 16px;
+  }
+
+  .ai-search-bar {
+    flex-direction: column;
+  }
+
+  .ai-search-bar input,
+  .search-btn,
+  .clear-search-btn {
+    width: 100%;
+  }
+}
+
+/* Role Selection Screen */
+.role-selection-screen {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.role-selection-container {
+  text-align: center;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.role-title {
+  font-size: 48px;
+  color: white;
+  margin: 0 0 8px 0;
+  font-weight: bold;
+}
+
+.role-subtitle {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 48px 0;
+}
+
+.role-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.role-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 32px 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 2px solid transparent;
+}
+
+.role-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.role-card.passenger-card:hover {
+  border-color: #2563eb;
+}
+
+.role-card.driver-card:hover {
+  border-color: #059669;
+}
+
+.role-card.admin-card:hover {
+  border-color: #dc2626;
+}
+
+.role-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.role-card h2 {
+  font-size: 24px;
+  margin: 0 0 12px 0;
+  color: #1f2937;
+}
+
+.role-card p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+.role-btn {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.role-card.passenger-card .role-btn {
+  background-color: #2563eb;
+}
+
+.role-card.driver-card .role-btn {
+  background-color: #059669;
+}
+
+.role-card.admin-card .role-btn {
+  background-color: #dc2626;
+}
+
+.role-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Role Badge */
+.role-badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-left: 8px;
+}
+
+/* Logout Button */
+.logout-btn {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: transparent;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: rgba(255, 0, 0, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Placeholder Content */
+.placeholder {
+  background-color: white;
+  border: 2px dashed #e2e8f0;
+  border-radius: 8px;
+  padding: 48px;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 18px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive Role Selection */
+@media (max-width: 768px) {
+  .role-title {
+    font-size: 36px;
+  }
+
+  .role-subtitle {
+    font-size: 16px;
+  }
+
+  .role-selection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .header-nav {
+    gap: 4px;
+  }
+
+  .tab-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    flex: 1;
+    min-width: 60px;
+  }
+}
